@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    container_name: academic_system_app_dev
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/app.db
+      - JWT_SECRET=${JWT_SECRET:-dev_only_secret_do_not_use_in_production}
+      - CORS_ORIGINS=["*"]
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"

@@ -1,0 +1,23 @@
+# Used when the server has a real public domain name pointing at it.
+# Caddy automatically obtains and renews a Let's Encrypt certificate for
+# {$DOMAIN} - no manual certbot steps needed.
+#
+# Requires DOMAIN and ACME_EMAIL to be set in .env, e.g.:
+#   DOMAIN=school.example.com
+#   ACME_EMAIL=admin@example.com
+
+{$DOMAIN} {
+    encode gzip
+
+    reverse_proxy app:8000
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
+
+# Redirect bare http -> https happens automatically for domains with Caddy;
+# no extra block needed.

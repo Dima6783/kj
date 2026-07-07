@@ -1,0 +1,26 @@
+# Used for a private/university intranet with no public domain name --
+# access is by server IP (or a local hostname), so a real Let's Encrypt
+# certificate isn't possible. Caddy issues its own internal/self-signed
+# certificate instead. Browsers will show a one-time trust warning per
+# device the first time they connect; that's expected for offline/intranet
+# deployments and does not require any internet access.
+
+:443 {
+    tls internal
+
+    encode gzip
+    reverse_proxy app:8000
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
+
+# Plain-http fallback on :80, useful for devices that don't want to trust
+# the self-signed cert, or for the very first LAN setup step.
+:80 {
+    encode gzip
+    reverse_proxy app:8000
+}
