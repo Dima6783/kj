@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="app.title">Academic Management System</title>
+<link rel="stylesheet" href="/css/glass.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <div class="topbar">
+    <div class="brand" data-i18n="app.title">Academic Management System</div>
+    <div class="lang-switch">
+      <button data-lang="tr">TR</button>
+      <button data-lang="ru">RU</button>
+      <button data-lang="uk">UK</button>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="center-screen">
+    <div class="card login-card fade-in">
+      <h2 data-i18n="auth.login">Login</h2>
+      <form id="login-form">
+        <input type="email" id="login-email" data-i18n-placeholder="auth.email" placeholder="Email" required />
+        <input type="password" id="login-password" data-i18n-placeholder="auth.password" placeholder="Password" required />
+        <p id="login-error" class="hidden" style="color: var(--danger);"></p>
+        <button type="submit" class="primary" data-i18n="auth.login">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SCREEN -->
+  <div id="dashboard-screen" class="hidden fade-in">
+    <div class="card" style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 data-i18n="dashboard.welcome">Welcome</h2>
+        <p><span id="welcome-name"></span> — <span id="welcome-role"></span></p>
+      </div>
+      <button id="logout-btn" class="primary" style="width:auto; padding:10px 20px;" data-i18n="auth.logout">Logout</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="nav.courses">Courses</h3>
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="nav.courses">Course</th>
+              <th>Teacher</th>
+              <th data-i18n="nav.classes">Class</th>
+            </tr>
+          </thead>
+          <tbody id="courses-list">
+            <tr><td class="skeleton" colspan="3"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="nav.reports">Reports</h3>
+        <p data-i18n="report.student_name">Student ID</p>
+        <input type="number" id="report-student-id" value="1" min="1" />
+        <button id="export-pdf-btn" class="primary" data-i18n="action.export_pdf">Export PDF</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
